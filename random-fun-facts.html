@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .fact {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        button {
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            background: #4caf50;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #388e3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="fact" id="fact">Loading fun fact...</div>
+        <button onclick="showRandomFact()">Show Another Fact</button>
+    </div>
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found edible honey in ancient Egyptian tombs.",
+            "A group of flamingos is called a 'flamboyance'.",
+            "Bananas are berries, but strawberries are not.",
+            "Octopuses have three hearts.",
+            "The Eiffel Tower can be 15 cm taller during hot days.",
+            "Wombat poop is cube-shaped.",
+            "There are more stars in the universe than grains of sand on Earth.",
+            "A day on Venus is longer than a year on Venus.",
+            "The unicorn is the national animal of Scotland.",
+            "Mosquitoes are attracted to people who just ate bananas."
+        ];
+
+        function showRandomFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            document.getElementById('fact').textContent = facts[randomIndex];
+        }
+
+        // Show a random fact on page load
+        window.onload = showRandomFact;
+    </script>
+</body>
+</html>
